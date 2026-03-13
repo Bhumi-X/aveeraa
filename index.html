@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PRIME AVIRA — Match Countdown</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1103873605121717');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1103873605121717&ev=PageView&noscript=1"
+    /></noscript>
+    <style>
+        :root{--gold: #d4af37}
+        *{box-sizing:border-box}
+        html,body{margin:0;height:100%;font-family:Montserrat, sans-serif;color:#fff; overflow-x: hidden;}
+
+        .bg{
+            position:fixed;inset:0;
+            background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.9)),
+            url("https://i.imghippo.com/files/rJWe4525LPI.jpg");
+            background-size:cover;background-position:center;z-index:-2
+        }
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+
+        .wrap{
+            min-height:100vh;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;text-align:center;padding:24px
+        }
+
+        h1{font-size:32px;margin:20px 0; color: #f1c40f; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);}
+        
+        .timers{display:flex;gap:15px;margin:25px 0}
+        .dial{
+            width:100px;height:100px; border-radius:10px;
+            background: rgba(0,0,0,0.7); border: 2px solid var(--gold);
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+        }
+        .time{font-size:40px;font-weight:800; line-height: 1; color: #fff;}
+        .label{font-size:10px; letter-spacing: 1px; margin-top: 5px; color: #ddd;}
+
+        .btn{
+            margin-top:30px; display:inline-flex;align-items:center;justify-content:center;
+            padding:18px 40px;border-radius:8px;
+            background:linear-gradient(135deg,#ffd700,#b8860b);
+            color:#000;text-decoration:none;font-weight:900;
+            transition: 0.3s; cursor: pointer; border: none;
+            font-family: Montserrat; font-size: 16px;
+        }
+        .live{ background:linear-gradient(135deg,#ff0000,#990000) !important; color: #fff !important; }
+    </style>
+</head>
+
+<body>
+<div class="bg"></div><div class="overlay"></div>
+<main class="wrap">
+    <h1>PRIME AVIRA</h1>
+
+    <div class="timers">
+      <div class="dial">
+        <div class="time" id="m">00</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="dial">
+        <div class="time" id="s">60</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+
+    <button id="joinBtn" class="btn">
+    JOIN TELEGRAM NOW
+    </button>
+</main>
+
+<script>
+let timeLeft = 60;
+const mDisplay = document.getElementById("m");
+const sDisplay = document.getElementById("s");
+const btn = document.getElementById("joinBtn");
+const telegramLink = "https://t.me/+i5OKCmuxff1lOWNl";
+let liveTracked = false;
+
+const countdown = setInterval(() => {
+  timeLeft--;
+  if (timeLeft <= 0) {
+    clearInterval(countdown);
+    sDisplay.textContent = "00";
+    mDisplay.textContent = "00";
+    btn.textContent = "🔴 LIVE — JOIN NOW";
+    btn.classList.add("live");
+    if (!liveTracked && typeof fbq === "function") {
+      fbq('track', 'ViewContent', {content_name: 'Match Live'});
+      liveTracked = true;
+    }
+  } else {
+    sDisplay.textContent = String(timeLeft).padStart(2, "0");
+  }
+}, 1000);
+btn.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (typeof fbq === "function") {
+    fbq('track', 'Lead', {content_name: 'Telegram Join'});
+  }
+  window.open(telegramLink, '_blank');
+});
+</script>
+</body>
+</html>
